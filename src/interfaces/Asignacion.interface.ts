@@ -5,4 +5,6 @@ export interface Asignacion {
     idEmpleado: number;
     fechaAsignacion: string;
     fechaDevolucion: string | null;
+    estaActiva(): boolean;
+    devolver(fecha: string): void;
 }

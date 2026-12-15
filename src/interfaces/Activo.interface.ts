@@ -10,4 +10,5 @@ export interface Activo {
     valorCompra: number;
     idResponsable: number | null;
     idArea: number;
+    obtenerResumen(): string;
 }

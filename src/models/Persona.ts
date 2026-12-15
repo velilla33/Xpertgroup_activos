@@ -1,4 +1,6 @@
 
+import { Validations } from "../validations/Validations.js";
+
 export abstract class Persona {
     private _nombre: string;
     private _correo: string;
@@ -18,7 +20,7 @@ export abstract class Persona {
     }
 
     set correo(nuevoCorreo: string) {
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nuevoCorreo)) {
+        if (!Validations.isValidEmail(nuevoCorreo)) {
             throw new Error("El correo electrónico no es válido");
         }
 

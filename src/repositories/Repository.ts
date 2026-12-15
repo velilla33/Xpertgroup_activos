@@ -26,23 +26,15 @@ export class Repository<T extends { id: number }> {
     }
 
     actualizar(id: number, datosActualizados: Partial<T>): T {
-        const indice = this.items.findIndex(item => item.id === id);
+        const actual = this.obtenerPorId(id);
 
-        if (indice === -1) {
+        if (!actual) {
             throw new Error(`No existe un registro con el ID ${id}`);
         }
 
-        const actual = this.items[indice];
+        Object.assign(actual, datosActualizados, { id });
 
-        if (!actual) {
-            throw new Error("No se pudo encontrar el registro");
-        }
-
-        const actualizado = { ...actual, ...datosActualizados, id };
-
-        this.items[indice] = actualizado;
-
-        return actualizado;
+        return actual;
     }
 
     eliminar(id: number): boolean {

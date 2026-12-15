@@ -4,5 +4,6 @@ export interface Empleado {
     correo: string;
     cargo: string;
     idArea: number;
+    obtenerInformacion(): string;
 }
 

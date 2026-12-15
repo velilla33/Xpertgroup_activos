@@ -1,5 +1,6 @@
 
 import type { Asignacion as AsignacionInterface } from "../interfaces/Asignacion.interface.js";
+import { Validations } from "../validations/Validations.js";
 
 export class Asignacion implements AsignacionInterface {
     constructor(
@@ -8,7 +9,15 @@ export class Asignacion implements AsignacionInterface {
         public idEmpleado: number,
         public fechaAsignacion: string,
         public fechaDevolucion: string | null
-    ) {}
+    ) {
+        if (!Validations.isValidDate(fechaAsignacion)) {
+            throw new Error("La fecha de asignacion no es valida");
+        }
+
+        if (fechaDevolucion !== null && !Validations.isValidDate(fechaDevolucion)) {
+            throw new Error("La fecha de devolucion no es valida");
+        }
+    }
 
     estaActiva(): boolean {
         return this.fechaDevolucion === null;
@@ -19,7 +28,7 @@ export class Asignacion implements AsignacionInterface {
             throw new Error("Esta asignación ya fue devuelta");
         }
 
-        if (Number.isNaN(Date.parse(fecha))) {
+        if (!Validations.isValidDate(fecha)) {
             throw new Error("La fecha de devolución no es válida");
         }
 
