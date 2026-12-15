@@ -1,3 +1,12 @@
+export {
+    AuditAction,
+    RegisterModel,
+    TrackMethod,
+    getAuditRecords,
+    getRegisteredModels
+} from "./decorators/Decorators.js";
+export type { AuditRecord } from "./decorators/Decorators.js";
+
 export { default } from "./config/AppConfig.js";
 export { AppConfig } from "./config/AppConfig.js";
 

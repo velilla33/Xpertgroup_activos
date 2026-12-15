@@ -1,7 +1,9 @@
 
 import type { Asignacion as AsignacionInterface } from "../interfaces/Asignacion.interface.js";
 import { Validations } from "../validations/Validations.js";
+import { AuditAction, RegisterModel, TrackMethod } from "../decorators/Decorators.js";
 
+@RegisterModel
 export class Asignacion implements AsignacionInterface {
     constructor(
         public id: number,
@@ -19,10 +21,12 @@ export class Asignacion implements AsignacionInterface {
         }
     }
 
+    @TrackMethod
     estaActiva(): boolean {
         return this.fechaDevolucion === null;
     }
 
+    @AuditAction("Devolucion de activo")
     devolver(fecha: string): void {
         if (this.fechaDevolucion !== null) {
             throw new Error("Esta asignación ya fue devuelta");
