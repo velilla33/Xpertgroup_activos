@@ -13,11 +13,11 @@ export class Asignacion implements AsignacionInterface {
         public fechaDevolucion: string | null
     ) {
         if (!Validations.isValidDate(fechaAsignacion)) {
-            throw new Error("La fecha de asignacion no es valida");
+            throw new Error("La fecha de asignación no es válida");
         }
 
         if (fechaDevolucion !== null && !Validations.isValidDate(fechaDevolucion)) {
-            throw new Error("La fecha de devolucion no es valida");
+            throw new Error("La fecha de devolución no es válida");
         }
     }
 

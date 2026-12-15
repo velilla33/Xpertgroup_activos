@@ -55,17 +55,17 @@ function validatePayloadShape(value: unknown, partial: boolean): void {
         switch (key) {
             case "nombre":
                 if (typeof fieldValue !== "string" || fieldValue.trim().length === 0) {
-                    throw new ValidacionError("El nombre del activo debe ser texto no vacio.");
+                    throw new ValidacionError("El nombre del activo debe ser texto no vacío.");
                 }
                 break;
             case "tipo":
                 if (!isTipoActivo(fieldValue)) {
-                    throw new ValidacionError("El tipo de activo no es valido.");
+                    throw new ValidacionError("El tipo de activo no es válido.");
                 }
                 break;
             case "condicion":
                 if (!isEstadoActivo(fieldValue)) {
-                    throw new ValidacionError("La condicion del activo no es valida.");
+                    throw new ValidacionError("La condición del activo no es válida.");
                 }
                 break;
             case "serial":
@@ -75,7 +75,7 @@ function validatePayloadShape(value: unknown, partial: boolean): void {
                 break;
             case "valorCompra":
                 if (typeof fieldValue !== "number") {
-                    throw new ValidacionError("El valor de compra debe ser numerico.");
+                    throw new ValidacionError("El valor de compra debe ser numérico.");
                 }
                 break;
             case "idResponsable":
@@ -87,7 +87,7 @@ function validatePayloadShape(value: unknown, partial: boolean): void {
                 break;
             case "idArea":
                 if (typeof fieldValue !== "number" || !Number.isSafeInteger(fieldValue)) {
-                    throw new ValidacionError("El ID del area debe ser un entero seguro.");
+                    throw new ValidacionError("El ID del área debe ser un entero seguro.");
                 }
                 break;
         }

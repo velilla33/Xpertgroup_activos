@@ -29,7 +29,7 @@ export class Activo implements ActivoInterface {
 
     set serial(nuevoSerial: string) {
         if (!Validations.isValidSerial(nuevoSerial)) {
-            throw new Error("El serial no puede estar vacio");
+            throw new Error("El serial no puede estar vacío");
         }
 
         this._serial = nuevoSerial;

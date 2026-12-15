@@ -5,6 +5,8 @@ export enum TipoActivo {
     Teclado = "Teclado",
     Mouse = "Mouse",
     Impresora = "Impresora",
+    Celular = "Celular",
+    Licencia = "Licencia",
     Otro = "Otro"
 }
 

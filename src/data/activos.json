@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "id": 2,
+    "nombre": "Portátil de Juan",
+    "tipo": "Computador",
+    "condicion": "Asignado",
+    "serial": "DEMO-XPG-001",
+    "valorCompra": 4200000,
+    "idResponsable": 1,
+    "idArea": 1
+  },
+  {
+    "id": 3,
+    "nombre": "Monitor de Juan",
+    "tipo": "Monitor",
+    "condicion": "Asignado",
+    "serial": "DEMO-XPG-002",
+    "valorCompra": 850000,
+    "idResponsable": 1,
+    "idArea": 1
+  },
+  {
+    "id": 4,
+    "nombre": "Celular de Andrea",
+    "tipo": "Celular",
+    "condicion": "Asignado",
+    "serial": "DEMO-XPG-003",
+    "valorCompra": 1500000,
+    "idResponsable": 2,
+    "idArea": 1
+  },
+  {
+    "id": 5,
+    "nombre": "Licencia de desarrollo de Andrea",
+    "tipo": "Licencia",
+    "condicion": "Asignado",
+    "serial": "DEMO-XPG-004",
+    "valorCompra": 1200000,
+    "idResponsable": 2,
+    "idArea": 1
+  },
+  {
+    "id": 6,
+    "nombre": "Portátil de Lina",
+    "tipo": "Computador",
+    "condicion": "Asignado",
+    "serial": "DEMO-XPG-005",
+    "valorCompra": 4500000,
+    "idResponsable": 3,
+    "idArea": 2
+  },
+  {
+    "id": 7,
+    "nombre": "Monitor de Lina",
+    "tipo": "Monitor",
+    "condicion": "Asignado",
+    "serial": "DEMO-XPG-006",
+    "valorCompra": 900000,
+    "idResponsable": 3,
+    "idArea": 2
+  },
+  {
+    "id": 8,
+    "nombre": "Licencia financiera",
+    "tipo": "Licencia",
+    "condicion": "Disponible",
+    "serial": "DEMO-XPG-007",
+    "valorCompra": 800000,
+    "idResponsable": null,
+    "idArea": 2
+  },
+  {
+    "id": 9,
+    "nombre": "Teclado de repuesto",
+    "tipo": "Teclado",
+    "condicion": "Disponible",
+    "serial": "DEMO-XPG-008",
+    "valorCompra": 120000,
+    "idResponsable": null,
+    "idArea": 2
+  },
+  {
+    "id": 10,
+    "nombre": "Impresora de Mateo",
+    "tipo": "Impresora",
+    "condicion": "Asignado",
+    "serial": "DEMO-XPG-009",
+    "valorCompra": 1100000,
+    "idResponsable": 5,
+    "idArea": 3
+  },
+  {
+    "id": 11,
+    "nombre": "Portátil disponible",
+    "tipo": "Computador",
+    "condicion": "Disponible",
+    "serial": "DEMO-XPG-010",
+    "valorCompra": 3900000,
+    "idResponsable": null,
+    "idArea": 3
+  },
+  {
+    "id": 12,
+    "nombre": "Celular disponible",
+    "tipo": "Celular",
+    "condicion": "Disponible",
+    "serial": "DEMO-XPG-011",
+    "valorCompra": 1400000,
+    "idResponsable": null,
+    "idArea": 3
+  },
+  {
+    "id": 13,
+    "nombre": "Licencia disponible",
+    "tipo": "Licencia",
+    "condicion": "Disponible",
+    "serial": "DEMO-XPG-012",
+    "valorCompra": 950000,
+    "idResponsable": null,
+    "idArea": 3
+  }
+]

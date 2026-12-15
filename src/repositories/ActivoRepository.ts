@@ -84,7 +84,7 @@ function loadAssets(filePath: string): Activo[] {
     try {
         parsed = JSON.parse(content) as unknown;
     } catch (error) {
-        throw new Error(`El JSON de activos "${filePath}" esta danado: ${getErrorMessage(error)}`);
+        throw new Error(`El JSON de activos "${filePath}" está dañado: ${getErrorMessage(error)}`);
     }
 
     if (!Array.isArray(parsed)) {
@@ -94,10 +94,10 @@ function loadAssets(filePath: string): Activo[] {
     const ids = new Set<number>();
     return parsed.map((value: unknown, index: number): Activo => {
         if (!isActivoRecord(value)) {
-            throw new Error(`El registro ${index + 1} de "${filePath}" tiene datos invalidos.`);
+            throw new Error(`El registro ${index + 1} de "${filePath}" tiene datos inválidos.`);
         }
         if (ids.has(value.id)) {
-            throw new Error(`El ID ${value.id} esta duplicado en "${filePath}".`);
+            throw new Error(`El ID ${value.id} está duplicado en "${filePath}".`);
         }
         ids.add(value.id);
 
@@ -159,11 +159,11 @@ function loadLastId(filePath: string, minimumId: number): number {
     try {
         parsed = JSON.parse(readFileSync(filePath, "utf-8")) as unknown;
     } catch (error) {
-        throw new Error(`La secuencia de IDs "${filePath}" esta danada: ${getErrorMessage(error)}`);
+        throw new Error(`La secuencia de IDs "${filePath}" está dañada: ${getErrorMessage(error)}`);
     }
 
     if (!isIdSequenceRecord(parsed)) {
-        throw new Error(`La secuencia de IDs "${filePath}" tiene un formato invalido.`);
+        throw new Error(`La secuencia de IDs "${filePath}" tiene un formato inválido.`);
     }
 
     const lastId = Math.max(parsed.lastId, minimumId);

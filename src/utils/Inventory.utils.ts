@@ -60,6 +60,25 @@ export function getAssetsByTypes(
 
 // Calcular el valor total del inventario.
 // El parámetro areaId es opcional.
+export function groupBy<T, Key extends PropertyKey>(
+    items: readonly T[],
+    keySelector: (item: T) => Key
+): Map<Key, T[]> {
+    const groups = new Map<Key, T[]>();
+
+    for (const item of items) {
+        const key = keySelector(item);
+        const group = groups.get(key);
+        if (group) {
+            group.push(item);
+        } else {
+            groups.set(key, [item]);
+        }
+    }
+
+    return groups;
+}
+
 export function calculateInventoryValue(
     assets: Activo[],
     areaId?: number
@@ -81,19 +100,14 @@ export function calculateInventoryValue(
 export function calculateInventoryByArea(
     assets: Activo[]
 ): InventorySummary[] {
-    const totals = new Map<number, number>();
-
-    for (const { idArea, valorCompra } of assets) {
-        let currentTotal = totals.get(idArea) ?? 0;
-
-        currentTotal += valorCompra;
-
-        totals.set(idArea, currentTotal);
-    }
-
+    const groups = groupBy(assets, asset => asset.idArea);
     const summaries: InventorySummary[] = [];
 
-    for (const [areaId, totalValue] of totals) {
+    for (const [areaId, areaAssets] of groups) {
+        const totalValue = areaAssets.reduce(
+            (total, asset) => total + asset.valorCompra,
+            0
+        );
         summaries.push([areaId, totalValue]);
     }
 

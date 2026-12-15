@@ -3,8 +3,8 @@ import { Repository } from "./Repository.js";
 import type { Empleado } from "../interfaces/Empleado.interface.js";
 
 export class EmpleadoRepository extends Repository<Empleado> {
-    constructor() {
-        super();
+    constructor(datosIniciales: Empleado[] = []) {
+        super(datosIniciales);
     }
 
     buscarPorCorreo(correo: string): Empleado | undefined {
